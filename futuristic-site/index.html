@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexusAI - Pioneering the future of artificial intelligence with next-gen solutions">
+  <meta name="theme-color" content="#0A192F">
+  <title>NexusAI | Future of Intelligence</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations/animations.css">
+
+  <style>
+    /* Inline critical styles for instant paint */
+    .loading-screen {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: #000; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; z-index: 100000;
+    }
+    .loading-logo { font-size: 3rem; font-weight: 800; margin-bottom: 2rem; letter-spacing: 8px; }
+    .loading-logo .accent { color: #00BFFF; text-shadow: 0 0 20px rgba(0,191,255,0.3); }
+    .loading-bar-container { width: 300px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+    .loading-bar { height: 100%; width: 0; background: linear-gradient(90deg, #0A192F, #00BFFF); border-radius: 3px; animation: loadingBar 2s ease forwards; box-shadow: 0 0 20px rgba(0,191,255,0.3); }
+    .loading-text { margin-top: 1.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.7); letter-spacing: 4px; text-transform: uppercase; }
+    .loading-percent { margin-top: 0.5rem; font-family: 'Inter', sans-serif; font-size: 0.8rem; color: #00BFFF; }
+    @keyframes loadingBar { 0% { width: 0; } 100% { width: 100%; } }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       LOADING SCREEN
+       ========================================== -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">
+      NEXUS<span class="accent">AI</span>
+    </div>
+    <div class="loading-bar-container">
+      <div class="loading-bar"></div>
+    </div>
+    <p class="loading-text">Initializing Systems</p>
+    <p class="loading-percent">0%</p>
+  </div>
+
+  <!-- ==========================================
+       NAVIGATION
+       ========================================== -->
+  <nav class="navbar glass" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <div class="logo-icon">
+          <span class="logo-dot"></span>
+          <span class="logo-text">NEXUS<span class="accent">AI</span></span>
+        </div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+          <li class="nav-item"><a href="#dashboard" class="nav-link">Dashboard</a></li>
+          <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-glow nav-cta">
+          <span>Get Started</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+    <div class="nav-border"></div>
+  </nav>
+
+  <!-- ==========================================
+       SIDEBAR
+       ========================================== -->
+  <aside class="sidebar glass" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">NEXUS<span class="accent">AI</span></span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#home" class="sidebar-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+      <a href="#dashboard" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Dashboard</span></a>
+      <a href="#services" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Services</span></a>
+      <a href="#pricing" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span>Pricing</span></a>
+      <a href="#about" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>About</span></a>
+      <a href="#contact" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Contact</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        <span>System Online</span>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ==========================================
+       HERO / HOME / LANDING PAGE
+       ========================================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-effects">
+      <div class="hero-grid"></div>
+      <div class="hero-gradient parallax-layer" data-speed="0.05"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="hero-badge-dot"></span>
+        Now Available in Early Access
+      </div>
+
+      <h1 class="hero-title reveal" style="transition-delay:0.1s">
+        <span class="hero-title-line">Redefining</span>
+        <span class="hero-title-line glow">Intelligence</span>
+      </h1>
+
+      <div class="typing-container reveal" style="transition-delay:0.2s">
+        <span class="typing-text" id="typingText">Building the Future with AI</span>
+      </div>
+
+      <p class="hero-description reveal" style="transition-delay:0.3s">
+        Harness the power of next-generation artificial intelligence. 
+        Transform your business with cutting-edge solutions designed for tomorrow.
+      </p>
+
+      <div class="hero-actions reveal" style="transition-delay:0.4s">
+        <a href="#contact" class="btn-glow">
+          <span>Get Started</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#dashboard" class="btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Watch Demo</span>
+        </a>
+      </div>
+
+      <div class="hero-stats reveal" style="transition-delay:0.5s">
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-target="500">0+</div>
+          <div class="hero-stat-label">Active Clients</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-target="99">0+</div>
+          <div class="hero-stat-label">Uptime Rate</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-target="50">0+</div>
+          <div class="hero-stat-label">AI Models</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-target="24">0+</div>
+          <div class="hero-stat-label">Support Hours</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       DASHBOARD SECTION
+       ========================================== -->
+  <section class="section dashboard" id="dashboard">
+    <div class="section-header reveal">
+      <span class="section-tag">Real-Time Analytics</span>
+      <h2 class="section-title">Live Dashboard</h2>
+      <div class="neon-divider"></div>
+      <p class="section-subtitle">Monitor your AI operations with real-time precision and actionable insights.</p>
+    </div>
+
+    <div class="dashboard-grid stagger-children">
+      <div class="dashboard-card">
+        <div class="dashboard-card-header">
+          <div class="dashboard-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <span class="dashboard-card-change up">+12.5%</span>
+        </div>
+        <div class="dashboard-card-value">$2.4M</div>
+        <div class="dashboard-card-label">Total Revenue</div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="dashboard-card-header">
+          <div class="dashboard-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <span class="dashboard-card-change up">+8.3%</span>
+        </div>
+        <div class="dashboard-card-value">12,847</div>
+        <div class="dashboard-card-label">Active Users</div>
+      </div>
+
+      <div class="dashboard-card dashboard-card-mini">
+        <div class="dashboard-card-header">
+          <div class="dashboard-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <span class="dashboard-card-change up">+99.9%</span>
+        </div>
+        <div class="dashboard-card-value">99.9%</div>
+        <div class="dashboard-card-label">System Uptime</div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="dashboard-card-header">
+          <div class="dashboard-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <span class="dashboard-card-change down">-2.1%</span>
+        </div>
+        <div class="dashboard-card-value">1.2s</div>
+        <div class="dashboard-card-label">Avg Response</div>
+      </div>
+
+      <div class="dashboard-chart">
+        <div class="chart-header">
+          <h3 class="chart-title">Monthly Performance</h3>
+          <div class="chart-legend">
+            <span class="chart-legend-item"><span class="legend-dot primary"></span> Revenue</span>
+            <span class="chart-legend-item"><span class="legend-dot secondary"></span> Users</span>
+          </div>
+        </div>
+        <div class="chart-bars">
+          <div class="chart-bar" data-height="40%" style="height:0"><span class="chart-bar-label">Jan</span></div>
+          <div class="chart-bar" data-height="55%" style="height:0"><span class="chart-bar-label">Feb</span></div>
+          <div class="chart-bar" data-height="45%" style="height:0"><span class="chart-bar-label">Mar</span></div>
+          <div class="chart-bar" data-height="70%" style="height:0"><span class="chart-bar-label">Apr</span></div>
+          <div class="chart-bar" data-height="60%" style="height:0"><span class="chart-bar-label">May</span></div>
+          <div class="chart-bar" data-height="85%" style="height:0"><span class="chart-bar-label">Jun</span></div>
+          <div class="chart-bar" data-height="75%" style="height:0"><span class="chart-bar-label">Jul</span></div>
+          <div class="chart-bar" data-height="90%" style="height:0"><span class="chart-bar-label">Aug</span></div>
+          <div class="chart-bar" data-height="65%" style="height:0"><span class="chart-bar-label">Sep</span></div>
+          <div class="chart-bar" data-height="80%" style="height:0"><span class="chart-bar-label">Oct</span></div>
+          <div class="chart-bar" data-height="95%" style="height:0"><span class="chart-bar-label">Nov</span></div>
+          <div class="chart-bar" data-height="100%" style="height:0"><span class="chart-bar-label">Dec</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SERVICES SECTION
+       ========================================== -->
+  <section class="section services" id="services">
+    <div class="section-header reveal">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">Premium Services</h2>
+      <div class="neon-divider"></div>
+      <p class="section-subtitle">End-to-end AI solutions engineered for scale, security, and performance.</p>
+    </div>
+
+    <div class="services-grid stagger-children">
+      <div class="service-card glass-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 00-7.07 17.07 10 10 0 0014.14 0A10 10 0 0012 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>AI Consulting</h3>
+        <p>Strategic AI implementation tailored to your business needs. From ideation to deployment, we guide every step.</p>
+        <a href="#" class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="service-card glass-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3>Machine Learning</h3>
+        <p>Custom ML models that learn, adapt, and evolve. Transform your data into actionable intelligence.</p>
+        <a href="#" class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="service-card glass-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <h3>Data Analytics</h3>
+        <p>Uncover hidden patterns with advanced analytics. Make data-driven decisions with confidence.</p>
+        <a href="#" class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="service-card glass-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
+        </div>
+        <h3>Cloud Solutions</h3>
+        <p>Scalable cloud infrastructure with AI-native architecture. Deploy globally in minutes.</p>
+        <a href="#" class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="service-card glass-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <h3>Cyber Security</h3>
+        <p>AI-powered threat detection and prevention. Keep your digital assets secure 24/7.</p>
+        <a href="#" class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="service-card glass-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>24/7 Support</h3>
+        <p>Round-the-clock expert support with AI-assisted resolution. We never leave you hanging.</p>
+        <a href="#" class="service-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PRICING SECTION
+       ========================================== -->
+  <section class="section pricing" id="pricing">
+    <div class="section-header reveal">
+      <span class="section-tag">Investment</span>
+      <h2 class="section-title">Choose Your Plan</h2>
+      <div class="neon-divider"></div>
+      <p class="section-subtitle">Flexible pricing designed to grow with your business. No hidden fees.</p>
+    </div>
+
+    <div class="pricing-grid stagger-children">
+      <div class="pricing-card glass-card">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price">$49 <span>/mo</span></div>
+        <p class="pricing-desc">Perfect for small teams getting started with AI.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            5 AI Models
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            10K API Calls/mo
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Basic Analytics
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Email Support
+          </div>
+        </div>
+        <button class="btn-outline">Choose Plan</button>
+      </div>
+
+      <div class="pricing-card glass-card featured">
+        <div class="pricing-plan">Professional</div>
+        <div class="pricing-price">$149 <span>/mo</span></div>
+        <p class="pricing-desc">Best for growing businesses scaling their AI operations.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            25 AI Models
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            100K API Calls/mo
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Advanced Analytics
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Priority Support
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Custom Integrations
+          </div>
+        </div>
+        <button class="btn-glow">Choose Plan</button>
+      </div>
+
+      <div class="pricing-card glass-card">
+        <div class="pricing-plan">Enterprise</div>
+        <div class="pricing-price">$499 <span>/mo</span></div>
+        <p class="pricing-desc">For large organizations needing custom AI solutions.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Unlimited AI Models
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Unlimited API Calls
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Enterprise Analytics
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            24/7 Dedicated Support
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            On-Premise Deployment
+          </div>
+          <div class="pricing-feature">
+            <svg class="pricing-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Custom SLA
+          </div>
+        </div>
+        <button class="btn-outline">Contact Sales</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TESTIMONIALS SECTION
+       ========================================== -->
+  <section class="section testimonials" id="testimonials">
+    <div class="section-header reveal">
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <div class="neon-divider"></div>
+      <p class="section-subtitle">Trusted by industry leaders worldwide.</p>
+    </div>
+
+    <div class="testimonials-slider" data-delay="5000">
+      <div class="testimonials-track">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">NexusAI transformed our data infrastructure completely. Their AI solutions helped us reduce operational costs by 40% while improving accuracy across all metrics.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SJ</div>
+            <div class="testimonial-info">
+              <h4>Sarah Johnson</h4>
+              <p>CTO, TechVentures Inc.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">The ML models they built for our recommendation engine increased engagement by 300%. The team's expertise and support have been outstanding from day one.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MC</div>
+            <div class="testimonial-info">
+              <h4>Michael Chen</h4>
+              <p>Founder, DataFlow Labs</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Their cyber security AI detected threats our previous system completely missed. NexusAI doesn't just build technology, they build peace of mind.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">ER</div>
+            <div class="testimonial-info">
+              <h4>Elena Rodriguez</h4>
+              <p>Security Director, GlobalBank</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-controls">
+        <button class="testimonial-btn prev" aria-label="Previous">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="testimonial-dots">
+          <span class="testimonial-dot active"></span>
+          <span class="testimonial-dot"></span>
+          <span class="testimonial-dot"></span>
+        </div>
+        <button class="testimonial-btn next" aria-label="Next">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FAQ SECTION
+       ========================================== -->
+  <section class="section faq" id="faq">
+    <div class="section-header reveal">
+      <span class="section-tag">FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="neon-divider"></div>
+      <p class="section-subtitle">Everything you need to know about NexusAI.</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item active">
+        <button class="faq-question">
+          What is NexusAI?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>NexusAI is a next-generation artificial intelligence platform that provides businesses with cutting-edge AI solutions including machine learning models, data analytics, cloud infrastructure, and cyber security services powered by advanced AI technology.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          How does pricing work?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>We offer three flexible pricing tiers: Starter ($49/mo), Professional ($149/mo), and Enterprise ($499/mo). Each tier scales with your needs. All plans include a 14-day free trial with no credit card required.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Can I integrate with existing systems?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! NexusAI offers extensive API support and pre-built integrations with major platforms including AWS, Azure, Google Cloud, Salesforce, and more. Our Enterprise plan also includes custom integration development.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          What kind of support do you offer?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>All plans include email support with a 4-hour response time. Professional plans include priority support with 1-hour response. Enterprise plans include a dedicated support team available 24/7 with 15-minute response times.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Is my data secure?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Absolutely. We employ bank-grade encryption (AES-256), SOC 2 Type II compliance, GDPR compliance, and AI-powered threat detection. Your data never leaves our secure infrastructure without your explicit permission.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       ABOUT SECTION
+       ========================================== -->
+  <section class="section about" id="about">
+    <div class="about-content">
+      <div class="about-text reveal">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title">Pioneering the <br>Future of AI</h2>
+        <div class="neon-divider"></div>
+        <p class="about-description">
+          We are a team of visionary engineers, data scientists, and designers on a mission to democratize artificial intelligence. Founded in 2020, NexusAI has grown from a small startup into a global AI powerhouse serving over 500 enterprises worldwide.
+        </p>
+        <p class="about-description">
+          Our proprietary AI models and cutting-edge infrastructure enable businesses to harness the full potential of machine learning, predictive analytics, and intelligent automation.
+        </p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>500+ Enterprise Clients</span>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>99.9% Platform Uptime</span>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>50+ AI Models</span>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Global Team of 200+</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal-right">
+        <div class="about-globe parallax-layer" data-speed="0.03">
+          <div class="about-globe-core"></div>
+          <div class="about-globe-ring"></div>
+          <div class="about-globe-ring"></div>
+          <div class="about-globe-ring"></div>
+          <div class="about-globe-orbit">
+            <div class="about-globe-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CONTACT SECTION
+       ========================================== -->
+  <section class="section contact" id="contact">
+    <div class="section-header reveal">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">Let's Build Together</h2>
+      <div class="neon-divider"></div>
+      <p class="section-subtitle">Ready to transform your business with AI? Reach out and let's make it happen.</p>
+    </div>
+
+    <div class="contact-container">
+      <div class="contact-info reveal">
+        <div class="contact-card glass-card" data-copy="+998917002400">
+          <div class="contact-icon-wrap">
+            <div class="glow-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            <span class="contact-copy-tooltip">Copied!</span>
+          </div>
+          <div class="contact-card-text">
+            <h4>Phone</h4>
+            <p>+998 91 700 24 00</p>
+          </div>
+        </div>
+
+        <div class="contact-card glass-card" data-copy="abduganiyev.mmm@gmail.com">
+          <div class="contact-icon-wrap">
+            <div class="glow-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span class="contact-copy-tooltip">Copied!</span>
+          </div>
+          <div class="contact-card-text">
+            <h4>Email</h4>
+            <p>abduganiyev.mmm@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="contact-card glass-card">
+          <div class="contact-icon-wrap">
+            <div class="glow-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="contact-card-text">
+            <h4>Location</h4>
+            <p>Tashkent, Uzbekistan</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form glass-card reveal" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" class="form-input" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" class="form-input" placeholder="Your Email" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="text" class="form-input" placeholder="Subject">
+        </div>
+        <div class="form-group">
+          <textarea class="form-input" placeholder="Your Message" required></textarea>
+        </div>
+        <button type="submit" class="btn-glow" style="width:100%;justify-content:center">
+          <span>Send Message</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="footer" id="footer">
+    <div class="footer-top-line"></div>
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-brand reveal">
+          <div class="footer-logo">
+            <span class="logo-dot"></span>
+            <span class="logo-text">NEXUS<span class="accent">AI</span></span>
+          </div>
+          <p class="footer-desc">Pioneering the future of artificial intelligence. We build next-generation solutions that transform businesses and redefine possibilities.</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col reveal">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col reveal" style="transition-delay:0.1s">
+          <h4 class="footer-heading">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">AI Consulting</a></li>
+            <li><a href="#">Machine Learning</a></li>
+            <li><a href="#">Data Analytics</a></li>
+            <li><a href="#">Cloud Solutions</a></li>
+            <li><a href="#">Cyber Security</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col reveal" style="transition-delay:0.2s">
+          <h4 class="footer-heading">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+998917002400">+998 91 700 24 00</a></li>
+            <li><a href="mailto:abduganiyev.mmm@gmail.com">abduganiyev.mmm@gmail.com</a></li>
+            <li><a href="#">Tashkent, Uzbekistan</a></li>
+            <li><a href="#">Mon-Fri 9AM-6PM</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-line"></div>
+        <div class="footer-bottom-content">
+          <p>&copy; 2026 NEXUS<span class="accent">AI</span>. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       BACK TO TOP
+       ========================================== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
